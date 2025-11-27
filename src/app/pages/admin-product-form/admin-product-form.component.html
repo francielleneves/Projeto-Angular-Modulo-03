@@ -1,0 +1,32 @@
+<div class="container mt-4">
+
+  <h2>{{ isEdit ? 'Editar Produto' : 'Novo Produto' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="mt-3">
+
+    <label>Título</label>
+    <input class="form-control" formControlName="title">
+
+    <label>Descrição</label>
+    <textarea class="form-control" formControlName="description"></textarea>
+
+    <label>Preço</label>
+    <input class="form-control" type="number" formControlName="price">
+
+    <label>Estoque</label>
+    <input class="form-control" type="number" formControlName="stock">
+
+    <label>Imagem</label>
+    <input class="form-control" type="file" (change)="onFileChange($event)">
+
+    <img *ngIf="preview" [src]="preview" class="mt-3" style="width:150px">
+
+    <button class="btn btn-success mt-3" type="submit">
+      {{ isEdit ? 'Salvar' : 'Criar' }}
+    </button>
+
+    <p class="text-danger mt-2" *ngIf="error">{{ error }}</p>
+
+  </form>
+
+</div>

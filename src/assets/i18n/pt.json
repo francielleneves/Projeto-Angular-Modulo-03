@@ -1,0 +1,14 @@
+{
+  "CATALOG": "Catálogo",
+  "CART": "Carrinho",
+  "ADMIN": "Admin",
+  "CHECKOUT": "Checkout",
+  "LOGIN": "Entrar",
+  "LOGOUT": "Sair",
+  "REGISTER": "Registrar",
+  "NAME": "Nome",
+  "EMAIL": "Email",
+  "PASSWORD": "Senha",
+  "NO_ACCOUNT": "Não tem conta? Registre-se",
+  "ALREADY_HAVE_ACCOUNT": "Já tem conta? Entrar"
+}

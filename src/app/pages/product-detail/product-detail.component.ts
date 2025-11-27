@@ -10,7 +10,10 @@ import { Product } from '../../types';
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css'],
 })
@@ -27,27 +30,21 @@ export class ProductDetailComponent implements OnInit {
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
+
     this.http.get<Product>(`https://fakestoreapi.com/products/${id}`).subscribe({
       next: (res) => {
-        this.product = {
-          id: res.id,
-          title: res.title,
-          description: res.description,
-          price: Number(res.price),
-          image: res.image,
-        };
+        this.product = res;
         this.loading = false;
       },
-      error: (err) => {
-        console.error('Erro ao carregar produto:', err);
+      error: () => {
+        alert('Erro ao carregar produto');
         this.loading = false;
-      },
+      }
     });
   }
 
   addToCart(): void {
-    if (!this.product) return;
     this.store.dispatch(CartActions.addProductToCart({ product: this.product }));
-    alert(`✅ ${this.product.title} foi adicionado ao carrinho!`);
+    alert('Produto adicionado ao carrinho!');
   }
 }

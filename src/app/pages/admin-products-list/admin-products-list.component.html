@@ -1,0 +1,32 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Admin - Produtos</h2>
+    <button class="btn btn-warning" (click)="newProduct()">Novo Produto</button>
+  </div>
+
+  <div *ngIf="loading" class="text-center">Carregando...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="row g-3">
+    <div class="col-12" *ngFor="let p of products">
+      <div class="card p-3 d-flex flex-row align-items-center">
+
+        <img [src]="p.image" style="width:100px;height:100px;object-fit:contain;margin-right:16px">
+
+        <div class="flex-grow-1">
+          <h5>{{ p.title }}</h5>
+          <p class="text-muted">{{ p.description }}</p>
+          <strong class="text-success">R$ {{ p.price }}</strong>
+        </div>
+
+        <div class="ms-3 d-flex gap-2">
+          <button class="btn btn-outline-primary" (click)="edit(p.id)">Editar</button>
+          <button class="btn btn-outline-danger" (click)="delete(p.id)">Excluir</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

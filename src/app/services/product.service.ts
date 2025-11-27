@@ -1,25 +1,29 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Product } from '../types';
-@Injectable({
-  providedIn: 'root'
-})
 
+@Injectable({ providedIn: 'root' })
 export class ProductService {
+  private api = 'http://localhost:3000/products';
 
-  private apiUrl = 'https://fakestoreapi.com'
+  constructor(private http: HttpClient) {}
 
-  constructor( private http: HttpClient ) { }
-
-  getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}/products`);
+  getAll() {
+    return this.http.get<any[]>(this.api);
   }
 
-  getProductById(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/products/${id}`);
+  get(id: string) {
+    return this.http.get<any>(`${this.api}/${id}`);
   }
-  getProductsByCategory(category: string): Observable<any[]> {
-    return this.http.get<Product[]>(`${this.apiUrl}/products/category/${category}`);
+
+  create(data: any) {
+    return this.http.post<any>(this.api, data);
+  }
+
+  update(id: string, data: any) {
+    return this.http.put<any>(`${this.api}/${id}`, data);
+  }
+
+  delete(id: string) {
+    return this.http.delete<any>(`${this.api}/${id}`);
   }
 }

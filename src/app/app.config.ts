@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
-import { cartReducer } from './store/cart.reduce';
+import { cartReducer } from './store/cart.reducer';
 
 import { routes } from './app.routes';
 
